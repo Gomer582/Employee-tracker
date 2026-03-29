@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Employee Hours</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    input, button { padding: 10px; margin: 5px; width: 100%; }
+    .entry { border-bottom: 1px solid #ccc; padding: 5px; }
+  </style>
+</head>
+<body>
+
+<h2>Employee Hours</h2>
+
+<input id="name" placeholder="Employee Name">
+<input id="hours" placeholder="Hours Worked" type="number">
+
+<button onclick="addEntry()">Add Entry</button>
+
+<div id="list"></div>
+
+<script>
+let entries = JSON.parse(localStorage.getItem('entries')) || [];
+
+function render() {
+  const list = document.getElementById('list');
+  list.innerHTML = '';
+  entries.forEach(e => {
+    list.innerHTML += `<div class="entry">${e.name} - ${e.hours} hrs</div>`;
+  });
+}
+
+function addEntry() {
+  const name = document.getElementById('name').value;
+  const hours = document.getElementById('hours').value;
+
+  if (!name || !hours) return;
+
+  entries.push({ name, hours });
+  localStorage.setItem('entries', JSON.stringify(entries));
+
+  render();
+}
+
+render();
+</script>
+
+</body>
+</html>
